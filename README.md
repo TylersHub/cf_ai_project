@@ -2,6 +2,12 @@
 
 `cf_ai_project` is a lightweight Cloudflare AI chat app built for the Cloudflare optional Software Engineer internship assignment. It uses Workers AI for the LLM, a Worker for routing/orchestration, a Durable Object for conversation memory, and a simple browser chat UI for user input.
 
+## Live Deployment
+
+The project is deployed and available here:
+
+https://cf-ai-project.18tyler-rosa1.workers.dev
+
 ## What It Does
 
 The app is called **Edge Mentor**. It acts like a concise software engineering coach that can help with:
@@ -126,6 +132,10 @@ npm run deploy
 ```
 
 After deploy, Wrangler will print the production URL.
+
+Current deployed URL:
+
+https://cf-ai-project.18tyler-rosa1.workers.dev
 
 ## Key Files
 
