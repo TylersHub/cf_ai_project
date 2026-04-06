@@ -32,6 +32,65 @@ Browser chat UI
             -> stored conversation history
 ```
 
+## How It Works
+
+When the app loads, the browser creates or reuses a session ID stored in local storage. That session ID maps to a single Durable Object instance, which acts as the memory container for that chat thread.
+
+The request flow is:
+
+1. The frontend sends `POST /api/session` the first time a user opens the app.
+2. The Worker creates a new UUID and uses it to look up a Durable Object stub.
+3. The Durable Object initializes storage for that session.
+4. When the user sends a message, the frontend calls `POST /api/chat` with the session ID and message text.
+5. The Worker forwards the request to the matching Durable Object.
+6. The Durable Object loads recent message history from storage.
+7. The Durable Object sends the system prompt, prior context, and newest user message to Workers AI.
+8. The model response is saved back into Durable Object storage and returned to the UI.
+
+This keeps the design small and makes the assignment requirements easy to see in one place:
+
+- the browser provides the chat input
+- the Worker handles orchestration and routing
+- the Durable Object provides memory/state
+- Workers AI provides the LLM response
+
+## API Routes
+
+- `GET /api/health`: simple health check and capability summary
+- `POST /api/session`: create a new chat session
+- `GET /api/session/:id`: fetch stored conversation history
+- `DELETE /api/session/:id`: clear stored conversation history
+- `POST /api/chat`: send a user message and receive an AI reply
+
+## Why There Is No `.env` File
+
+This version does not need an `.env` file because it is not using any custom secrets or third-party API keys.
+
+Instead, Cloudflare-specific resources are attached through `wrangler.toml`:
+
+- `[ai] binding = "AI"` exposes Workers AI as `env.AI`
+- `[[durable_objects.bindings]]` exposes the Durable Object namespace as `env.CHAT_SESSIONS`
+- `[assets]` exposes the static frontend as `env.ASSETS`
+
+So the project "just works" after `wrangler login` because Wrangler already knows which Cloudflare account to use, and the Worker receives those bindings at runtime.
+
+## When You Would Use Environment Variables
+
+You would add environment variables if the project later needed:
+
+- an external API key
+- a database connection string
+- feature flags or environment-specific config
+- analytics tokens or webhook secrets
+
+For local-only secrets in Cloudflare projects, you would typically use `.dev.vars`. For deployed secrets, you would usually use:
+
+```bash
+npx wrangler secret put SECRET_NAME
+```
+
+So your instinct was right in general, but this specific project can stay simpler because the Cloudflare AI binding is account-level infrastructure rather than a manual API key in the app code.
+
 ## Quick Start
 
 ### 1. Install dependencies
@@ -58,6 +117,7 @@ Notes:
 
 - During local development, Durable Objects run locally.
 - Workers AI requests still hit your Cloudflare account and may incur usage charges.
+- No `.env` file is required for the current version of this project.
 
 ## Deploy
 
