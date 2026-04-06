@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edge Mentor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="intro-panel">
+        <p class="eyebrow">Cloudflare AI Assignment</p>
+        <h1>Edge Mentor</h1>
+        <p class="lede">
+          A fast, minimal chat app powered by Workers AI and Durable Objects.
+          It remembers the conversation for each session and keeps the stack easy
+          to run.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Workers AI</span>
+          <span class="pill">Worker Orchestration</span>
+          <span class="pill">Durable Object Memory</span>
+          <span class="pill">Chat UI</span>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-card">
+            <span class="detail-label">LLM</span>
+            <strong>Llama 3.3</strong>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">State</span>
+            <strong>Per-session memory</strong>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">Use Case</span>
+            <strong>Internship prep coach</strong>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">Input</span>
+            <strong>Browser chat</strong>
+          </div>
+        </div>
+
+        <button id="new-session-btn" class="secondary-button" type="button">
+          Start new session
+        </button>
+
+        <p class="session-meta">
+          Session ID:
+          <span id="session-id">Creating session...</span>
+        </p>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Conversation</p>
+            <h2>Ask for coding help, interview prep, or project planning.</h2>
+          </div>
+          <span id="status-chip" class="status-chip status-chip--idle">Ready</span>
+        </header>
+
+        <p id="notice" class="notice" hidden></p>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="message-input">Message</label>
+          <textarea
+            id="message-input"
+            rows="3"
+            maxlength="1600"
+            placeholder="Try: Give me a 20-minute plan for polishing this internship project."
+            required
+          ></textarea>
+
+          <div class="composer-footer">
+            <p class="hint">
+              This chat remembers earlier messages inside a Durable Object.
+            </p>
+            <button id="send-btn" class="primary-button" type="submit">Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
