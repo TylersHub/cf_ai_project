@@ -1,6 +1,6 @@
 # cf_ai_project
 
-`cf_ai_project` is a lightweight Cloudflare AI chat app built for the optional internship assignment. It uses Workers AI for the LLM, a Worker for routing/orchestration, a Durable Object for conversation memory, and a simple browser chat UI for user input.
+`cf_ai_project` is a lightweight Cloudflare AI chat app built for the Cloudflare optional Software Engineer internship assignment. It uses Workers AI for the LLM, a Worker for routing/orchestration, a Durable Object for conversation memory, and a simple browser chat UI for user input.
 
 ## What It Does
 
@@ -142,7 +142,7 @@ After deploy, Wrangler will print the production URL.
 - Avoided framework overhead to reduce setup time and failure points
 - Used one Durable Object per chat session because it cleanly satisfies both coordination and memory requirements
 
-## Future Improvements
+## Possible Future Improvements
 
 - streaming token responses
 - multiple saved chat threads
